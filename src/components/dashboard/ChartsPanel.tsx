@@ -307,7 +307,7 @@ export function ChartsPanel({ preview }: ChartsPanelProps) {
                             <svg
                               viewBox={`0 0 ${width} ${height}`}
                               className="h-auto w-full select-none"
-                              dir="ltr"
+                              style={{ direction: 'ltr' }}
                               role="img"
                               aria-label={`${t.charts.tabDistribution}: ${resolvedDistProfile?.column.name ?? ''}`}
                             >
@@ -405,7 +405,7 @@ export function ChartsPanel({ preview }: ChartsPanelProps) {
                             const span = s.max - s.min || 1;
                             const pos = (v: number) => 20 + ((v - s.min) / span) * 200;
                             return (
-                              <svg viewBox="0 0 240 68" className="mt-3 h-auto w-full" dir="ltr">
+                              <svg viewBox="0 0 240 68" className="mt-3 h-auto w-full" style={{ direction: 'ltr' }}>
                                 <line
                                   x1={pos(s.min)}
                                   y1={30}
@@ -546,7 +546,7 @@ export function ChartsPanel({ preview }: ChartsPanelProps) {
                     <svg
                       viewBox={`0 0 ${width} ${height}`}
                       className="h-auto w-full select-none"
-                      dir="ltr"
+                      style={{ direction: 'ltr' }}
                       role="img"
                       aria-label={`${t.charts.tabCategories}: ${resolvedCatProfile?.column.name ?? ''}`}
                     >
@@ -733,7 +733,7 @@ export function ChartsPanel({ preview }: ChartsPanelProps) {
                           <svg
                             viewBox={`0 0 ${width} ${height}`}
                             className="h-auto w-full select-none"
-                            dir="ltr"
+                            style={{ direction: 'ltr' }}
                             role="img"
                             aria-label={`${t.charts.tabScatter}: ${resolvedScatterX?.column.name ?? ''} vs ${resolvedScatterY?.column.name ?? ''}`}
                           >
@@ -863,7 +863,7 @@ export function ChartsPanel({ preview }: ChartsPanelProps) {
                   <svg
                     viewBox={`0 0 ${width} ${height}`}
                     className="h-auto w-full select-none"
-                    dir="ltr"
+                    style={{ direction: 'ltr' }}
                     role="img"
                     aria-label={t.charts.tabCompleteness}
                   >
