@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import {
+  BarChart3,
   Cpu,
   Download,
   FileSpreadsheet,
@@ -10,8 +11,10 @@ import {
   X,
 } from 'lucide-react';
 import { DataGrid } from '@/components/grid';
+import { ChartsPanel } from '@/components/dashboard/ChartsPanel';
 import { KpiCards } from '@/components/dashboard/KpiCards';
 import { QualityReportPanel } from '@/components/dashboard/QualityReportPanel';
+import { createSampleSalesFile } from '@/components/dashboard/sampleDataset';
 import {
   serializePreviewToCsv,
   serializeSummaryToJson,
@@ -152,6 +155,14 @@ export function WorkspaceShell() {
     );
   };
 
+  const handleLoadSample = () => {
+    setSheetOverride('');
+    setDelimiterOverride('auto');
+    setEncodingOverride('auto');
+    const sample = createSampleSalesFile();
+    void processFile(sample, { sheetName: '', delimiter: 'auto', encoding: 'auto' });
+  };
+
   const pillars = [
     { icon: Cpu, title: t.home.pillars.workerTitle, body: t.home.pillars.workerBody },
     { icon: Sigma, title: t.home.pillars.accuracyTitle, body: t.home.pillars.accuracyBody },
@@ -210,7 +221,7 @@ export function WorkspaceShell() {
               aria-label={t.upload.browse}
             />
 
-            <div className="mt-5 flex items-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
               <Button
                 variant="primary"
                 disabled={isBusy}
@@ -218,6 +229,14 @@ export function WorkspaceShell() {
               >
                 <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
                 <span>{t.upload.browse}</span>
+              </Button>
+              <Button
+                variant="secondary"
+                disabled={isBusy}
+                onClick={handleLoadSample}
+              >
+                <BarChart3 className="h-4 w-4" aria-hidden="true" />
+                <span>{t.upload.trySample}</span>
               </Button>
               {isBusy && (
                 <Button variant="secondary" onClick={handleCancel}>
@@ -379,6 +398,7 @@ export function WorkspaceShell() {
           )}
 
           <KpiCards preview={preview} />
+          <ChartsPanel preview={preview} />
           <QualityReportPanel report={preview.qualityReport} />
           <DataGrid preview={preview} />
         </div>
