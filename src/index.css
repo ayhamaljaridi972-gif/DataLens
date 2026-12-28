@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --color-bg-canvas: #f7f3eb;
+  --color-bg-surface: #fffdf8;
+  --color-bg-subtle: #efe8da;
+  --color-bg-elevated: #ffffff;
+  --color-border: #dcd2be;
+  --color-border-strong: #c4b69b;
+
+  --color-text-primary: #10203a;
+  --color-text-secondary: #3e506b;
+  --color-text-muted: #66758c;
+
+  --color-navy-900: #0d1b33;
+  --color-navy-800: #14284b;
+  --color-navy-700: #1e3a68;
+  --color-accent: #18345e;
+  --color-accent-hover: #21457d;
+  --color-accent-contrast: #fdfaf3;
+  --color-accent-soft: #e6ecf5;
+
+  --color-sand-accent: #9a7441;
+  --color-success: #1f6f54;
+  --color-warning: #a46410;
+  --color-danger: #9e2f2f;
+
+  --shadow-sm: 0 1px 2px rgba(13, 27, 51, 0.06);
+  --shadow-md: 0 6px 20px rgba(13, 27, 51, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-bg-canvas: #0b1526;
+  --color-bg-surface: #112038;
+  --color-bg-subtle: #182a47;
+  --color-bg-elevated: #162844;
+  --color-border: #253b5e;
+  --color-border-strong: #37527c;
+
+  --color-text-primary: #f5efe4;
+  --color-text-secondary: #cfc5b4;
+  --color-text-muted: #9da8b8;
+
+  --color-navy-900: #08101e;
+  --color-navy-800: #0f1d35;
+  --color-navy-700: #1b3156;
+  --color-accent: #e8dcc6;
+  --color-accent-hover: #f3ead9;
+  --color-accent-contrast: #0d1b33;
+  --color-accent-soft: rgba(232, 220, 198, 0.12);
+
+  --color-sand-accent: #d4b483;
+  --color-success: #52b788;
+  --color-warning: #e0a94f;
+  --color-danger: #e27d7d;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang="ar"] {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+  }
+
+  code,
+  pre,
+  .font-mono-tabular {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
